@@ -192,6 +192,7 @@ class GameApp {
     this.gameShiritoriQuiz = new GameShiritoriQuiz(this);
     this.gameNyankoDefense = new GameNyankoDefense(this);
     this.gameHiraganaPuzzle = new GameHiraganaPuzzle(this);
+    this.gameColorLink = new GameColorLink(this);
 
     this.homeCharManager = new CharacterManager('home-character-stage');
 
@@ -224,7 +225,8 @@ class GameApp {
       princess_word: document.getElementById('view-game-princess-word'),
       princess_drop: document.getElementById('view-game-princess-drop'),
       animal_silhouette: document.getElementById('view-game-animal-silhouette'),
-      nyanko_defense: document.getElementById('view-game-nyanko-defense')
+      nyanko_defense: document.getElementById('view-game-nyanko-defense'),
+      color_link: document.getElementById('view-game-color-link')
     };
 
     this.homeBtn = document.getElementById('home-btn');
@@ -360,6 +362,7 @@ class GameApp {
     bindCard('menu-card-shiritori-quiz', 'praise_2', 'shiritori_quiz');
     bindCard('menu-card-hiragana-puzzle', 'praise_3', 'hiragana_puzzle');
     bindCard('menu-card-nyanko-defense', 'praise_1', 'nyanko_defense');
+    bindCard('menu-card-color-link', 'praise_2', 'color_link');
 
     // もう1回遊ぶボタン
     if (this.restartBtn) {
@@ -386,6 +389,7 @@ class GameApp {
         else if (v === 'shiritori_quiz') this.gameShiritoriQuiz.start();
         else if (v === 'hiragana_puzzle') this.gameHiraganaPuzzle.start();
         else if (v === 'nyanko_defense') this.gameNyankoDefense.start();
+        else if (v === 'color_link') this.gameColorLink.start();
         else if (v === 'princess') this.gamePrincess.start();
         else if (v === 'princess_doors') this.gamePrincessDoors.start();
         else if (v === 'princess_runway') this.gamePrincessRunway.start();
@@ -422,6 +426,7 @@ class GameApp {
           days: 'cat_days',
           seasons: 'cat_seasons',
           animals: 'cat_numbers',
+          puzzle: 'praise_2',
           princess: 'praise_1'
         };
         if (catVoices[categoryName]) {
@@ -464,6 +469,7 @@ class GameApp {
     if (this.gameShiritoriRhythm) this.gameShiritoriRhythm.stop();
     if (this.gameShiritoriQuiz) this.gameShiritoriQuiz.stop();
     if (this.gameNyankoDefense) this.gameNyankoDefense.stop();
+    if (this.gameColorLink) this.gameColorLink.stop();
 
     // 全ビューを非表示
     if (this.viewHome) this.viewHome.classList.remove('active');
@@ -507,6 +513,7 @@ class GameApp {
       else if (viewName === 'shiritori_quiz') this.gameShiritoriQuiz.start();
       else if (viewName === 'hiragana_puzzle') this.gameHiraganaPuzzle.start();
       else if (viewName === 'nyanko_defense') this.gameNyankoDefense.start();
+      else if (viewName === 'color_link') this.gameColorLink.start();
       else if (viewName === 'princess') this.gamePrincess.start();
       else if (viewName === 'princess_doors') this.gamePrincessDoors.start();
       else if (viewName === 'princess_runway') this.gamePrincessRunway.start();

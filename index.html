@@ -7,6 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="color-link.css">
 </head>
 <body>
   <!-- 背景の雲アニメーション -->
@@ -114,6 +115,7 @@
         <button class="cat-tab-btn" data-category="seasons" onclick="window.switchHomeTab('seasons')">🌸 きせつ</button>
         <button class="cat-tab-btn" data-category="animals" onclick="window.switchHomeTab('animals')">🐾 どうぶつ</button>
         <button class="cat-tab-btn" data-category="princess" onclick="window.switchHomeTab('princess')">👑 プリンセス</button>
+        <button class="cat-tab-btn" data-category="puzzle" onclick="window.switchHomeTab('puzzle')">🧩 パズル</button>
       </div>
 
       <!-- パネル1: すうじ (6ゲーム) -->
@@ -268,6 +270,18 @@
             <div class="card-icon">🦁 🐬 🦅 🐾</div>
             <h2 class="card-title">シルエットあてクイズ</h2>
             <p class="card-desc">真っ黒なシルエットの正体を当てよう！10問連続挑戦！</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- パネル8: パズル (カラーリンク) -->
+      <div class="home-cat-panel" id="cat-panel-puzzle">
+        <div class="menu-cards-grid-scroll">
+          <div class="menu-card card-color-link" id="menu-card-color-link">
+            <div class="card-badge">ロジックパズル</div>
+            <div class="card-icon">🔴 🟡 🟢 🔵</div>
+            <h2 class="card-title">カラーリンク</h2>
+            <p class="card-desc">おなじ いろの まるを せんで つなごう！ぜんぶ うめたらクリア！</p>
           </div>
         </div>
       </div>
@@ -769,6 +783,11 @@
          ========================================== -->
     <main class="view-panel" id="view-game-hiragana-puzzle"></main>
 
+    <!-- ==========================================
+         29. カラーリンク (Color Link / Flow Free 系パズル)
+         ========================================== -->
+    <main class="view-panel" id="view-game-color-link"></main>
+
   </div>
 
   <!-- 全クリアモーダル -->
@@ -861,6 +880,7 @@
   <script src="js/game_shiritori_quiz.js"></script>
   <script src="js/game_nyanko_defense.js"></script>
   <script src="js/game_hiragana_puzzle.js"></script>
+  <script src="js/game_color_link.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
