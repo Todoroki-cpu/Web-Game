@@ -352,7 +352,6 @@ class GameColorLink {
   }
 
   onPointerUp(e) {
-    if (this.drawing < 0) return;
     this.drawing = -1;
     this.updateInfo();
     this.checkWin();
