@@ -3,7 +3,7 @@
  *
  * 同じ色のドット同士を線でつなぐパズル。
  * - 線は交差させられない（他の色の線にぶつかると、その線は切れる）
- * - すべての色をつなぎ、すべてのマスを線で埋めるとクリア
+ * - すべての色をつなぐとクリア（すべてのマスを埋める必要はない）
  * - 問題は「盤面を一筆書きで通る道」をランダム生成して色ごとに分割するため、必ず解ける
  */
 
@@ -65,7 +65,6 @@ class GameColorLink {
           <div class="cl-info">
             <span class="cl-chip" id="cl-stage">ステージ 1</span>
             <span class="cl-chip cl-chip-progress" id="cl-progress">つながった 0 / 0</span>
-            <span class="cl-chip cl-chip-fill" id="cl-fill">うめた 0%</span>
           </div>
         </div>
         <div class="cl-msg" id="cl-msg">おなじ いろの まるを せんで つなごう！</div>
@@ -82,7 +81,6 @@ class GameColorLink {
     this.msgEl = document.getElementById('cl-msg');
     this.stageEl = document.getElementById('cl-stage');
     this.progressEl = document.getElementById('cl-progress');
-    this.fillEl = document.getElementById('cl-fill');
     this.boxEl = document.getElementById('cl-board-box');
 
     this.canvas.style.touchAction = 'none';
@@ -213,7 +211,7 @@ class GameColorLink {
     this.moves = 0;
     this.resetBoard();
     this.stageEl.textContent = `ステージ ${idx + 1} / ${this.stages.length}`;
-    this.setMsg('おなじ いろの まるを せんで つなごう！<br><small>ぜんぶの マスを うめるとクリア！</small>');
+    this.setMsg('おなじ いろの まるを せんで つなごう！<br><small>ぜんぶの いろを つなげたらクリア！</small>');
     this.resizeCanvas();
   }
 
@@ -363,21 +361,12 @@ class GameColorLink {
     if (!this.progressEl) return;
     let done = 0;
     for (let c = 0; c < this.k; c++) if (this.isComplete(c)) done++;
-    let filled = 0;
-    for (const v of this.cells) if (v >= 0) filled++;
-    const pct = Math.round((filled / this.cells.length) * 100);
     this.progressEl.textContent = `つながった ${done} / ${this.k}`;
-    this.fillEl.textContent = `うめた ${pct}%`;
   }
 
   checkWin() {
     if (this.cleared) return;
     for (let c = 0; c < this.k; c++) if (!this.isComplete(c)) return;
-    const allFilled = this.cells.every(v => v >= 0);
-    if (!allFilled) {
-      this.setMsg('ぜんぶ つながったよ！<br><small>あと すこし！ のこりの マスも うめてみよう</small>');
-      return;
-    }
     this.onStageClear();
   }
 
